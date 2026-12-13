@@ -2,7 +2,7 @@
 name: research-review-panel
 description: "Challenge a research artifact with several independent reviewers before it is submitted, frozen, or acted on. Use when a manuscript, literature review, analysis plan, statistical or method decision, scientific code, or figure needs a pre-submission stress test, a second opinion from another model, competing explanations of an unexpected result, or reconciliation of conflicting reviews. Reviewers work separately and cite locations; findings are settled against primary evidence, not by votes. Do not use for proofreading, a quick single-pass check, applying feedback already received, or software-only code review with no research claim."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Research Review Panel

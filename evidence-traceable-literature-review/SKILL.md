@@ -1,8 +1,8 @@
 ---
 name: evidence-traceable-literature-review
-description: "Build and audit evidence-traceable literature reviews and source packages. Use when a task needs multi-source discovery plus screening, primary-full-text verification, claim-to-source matrices, contrary evidence, novelty or citation-delta audits, bibliography changes, or review synthesis. Compose with search, citation, database, and PDF skills. Do not use for one DOI, a routine fact, or prose-only editing."
+description: "Build and audit evidence-traceable literature reviews and source packages. Use when a task needs multi-source discovery plus screening, primary-full-text verification, claim-to-source matrices, contrary evidence, novelty or citation-delta audits, checks that a reference list exists and its DOI, title and year agree, bibliography changes, or review synthesis. Compose with search, citation, database, and PDF skills. Do not use for one DOI, a routine fact, or prose-only editing."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Evidence-Traceable Literature Review
@@ -79,7 +79,8 @@ Use the optional machine-readable templates in `assets/` for a durable bundle:
 - `search-ledger.tsv` for reproducible queries and cursors;
 - `screening-ledger.tsv` for inclusion decisions;
 - `evidence-matrix.tsv` for claim-to-source roles and locators;
-- `source-manifest.tsv` for delivered full-text identities.
+- `source-manifest.tsv` for delivered full-text identities;
+- `stage-usage.tsv` for per-stage model and token use (see Delegate by Stage and Record Cost).
 
 Read [review-bundle-schema.md](references/review-bundle-schema.md) before creating or extending the bundle; it defines the tables, controlled values, path rules, and validator exit contract. The files under `assets/` are header-only output templates, not agent instructions.
 
@@ -101,7 +102,26 @@ Use the chain:
 
 State when studies are not directly comparable because populations, truth sets, filters, metrics, software versions, or denominators differ.
 
-### 7. Manage Citations and Full Text as Deliverables
+### 7. Check That Every Reference Exists
+
+Before a bibliography is circulated, and after any round that adds or edits references, check each entry against a bibliographic registry with the bundled script instead of reading DOIs by eye or from memory:
+
+```text
+python scripts/check_citations.py --references refs.tsv --output citation-check.tsv --request-log citation-requests.log
+```
+
+`refs.tsv` has the columns `ref_id`, `doi`, `title`, `year` and `private`, and optionally `first_author` (surname), `journal`, `volume` and `pages`; a `.bib` file also works. Convert a free-text reference list into that table first, filling the optional columns wherever the reference gives them. Set `private` to `true` for unpublished, internal or confidential entries; they and BibTeX `@unpublished` entries are reported as skipped and never sent. The script sends only the DOI, or the title with its year as a filter, to Crossref (add `--sources crossref,openalex` for a second registry). It sends no authors, journals, notes, abstracts or full text; the optional columns are compared on this machine with the record that comes back. It adds a contact address only when the user supplies one through `--mailto`. Use `--dry-run` to show the exact requests first. It is deterministic and costs no model tokens. Crossref needs no account or key. OpenAlex is used without a key, within the small free daily allowance it gives keyless use; never ask the user for an email address to obtain a key.
+
+Read the statuses as findings to confirm, not verdicts:
+
+- `verified` and `found_by_title`: the record exists, its title and year agree, and so do the details listed in `compared`. Details not listed there were not checked. This says nothing about whether the source supports a claim; that remains the job of the evidence matrix and the verification pass.
+- `metadata_mismatch`, `doi_points_elsewhere`, `title_mismatch`, `year_mismatch` and `published_version_exists`: open the returned record and correct the reference, or record why the cited version is intended. The `mismatches` column names each disagreeing detail with both values; it can accompany any of these statuses.
+- `doi_not_found` and `no_match`: report "not found in Crossref" (or the registries queried), list what was sent, and ask the author for the source. Do not write "does not exist" or "fabricated"; registries miss books, theses, reports, some regional journals and very recent items.
+- `lookup_failed` and `skipped_*`: the entry is unverified. Say so and give the command that would check it later.
+
+Keep `citation-check.tsv` and the request log with the review bundle so the check can be repeated. If the network is unavailable, mark every entry unverified rather than judging existence from memory.
+
+### 8. Manage Citations and Full Text as Deliverables
 
 For numbered styles, assign numbers by first appearance only after the narrative order is stable. After every structural revision, recheck citation order, reference resolution, metadata, and local file mapping. Use a collision-safe two-pass remapping when many numbers change.
 
@@ -110,7 +130,7 @@ After the last pruning or renumbering pass, inspect the actual handoff directory
 Read [synthesis-and-delivery.md](references/synthesis-and-delivery.md) for synthesis structure, reference renumbering, and full-text package checks. Decide at the start of a review whether it passes through a reference manager: use one when the sources themselves are a deliverable, the library will be shared, or the bibliography will change over several rounds, and skip it for short result-only tasks. The same reference describes the [route and its authority rules](references/synthesis-and-delivery.md#reference-manager-route-optional).
 Read [citation-delta-audit.md](references/citation-delta-audit.md) whenever a passage or source is deleted, merged, replaced, newly added, or moved. Audit source roles and claim support before treating the revised bibliography as complete.
 
-### 8. Audit Before Handoff
+### 9. Audit Before Handoff
 
 Confirm:
 
@@ -118,9 +138,20 @@ Confirm:
 - every citation supports the adjacent statement at the stated scope;
 - contradictory or absent evidence is visible;
 - search coverage and limits are disclosed;
-- every reference resolves to correct metadata and, when required, a verified full text;
+- every reference resolves to correct metadata in a registry check or is listed as unverified, and, when required, has a verified full text;
 - prose, bibliography, evidence matrix, and full-text package agree.
 - the before/after citation ledger has no orphan sources, unsupported additions, role mismatches, or unjustified citation inflation.
+
+## Delegate by Stage and Record Cost
+
+When the host can run subagents, split a large review by the judgment each stage needs:
+
+- Give bounded execution work to subagents on a model one tier below the session model when the host lets you choose: applying written screening criteria, extracting fields into the matrix, locating passages, and converting reference lists. Keep independent screening passes unable to see each other's decisions.
+- Keep judgment on the session model: adjudicating screening disagreements, weighing contrary evidence, "first" and novelty claims, synthesis, and the final wording of claims.
+- Before trusting a lower tier at scale, have it and the session model screen or extract the same small sample (about 20 records). If they disagree on more than a few, move that stage up a tier or tighten the criteria.
+- Use scripts for deterministic steps (deduplication by identifier, registry checks, bundle validation); they cost no model tokens.
+
+Record one row per stage and executor in `stage-usage.tsv` from `assets/`: stage, executor, model, items processed, input, output and total tokens, and duration, with blanks where the host does not report a value. These rows are the baseline for judging whether a later review, or a cheaper tier, kept quality at lower cost. Send registry queries and subagent prompts only what the stage needs; follow the workspace's privacy rule for unpublished material.
 
 ## Evidence Handoff Contract
 

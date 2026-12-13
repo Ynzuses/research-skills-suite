@@ -4,7 +4,7 @@ Traceable literature evidence, scientific arguments, reproducible computation, i
 
 For researchers who need traceable literature evidence, evidence-calibrated scientific arguments, reproducible computation, a pre-submission stress test by independent reviewers, or coordinated revisions across linked research outputs. Select a specialist for an ordinary single task; use lifecycle coordination when several artifacts must move together.
 
-Suite version: `1.1.0`.
+Suite version: `1.2.0`.
 
 ## Project history and current groups
 
@@ -12,12 +12,12 @@ The former all-in-one [v0.6.0 release](https://github.com/Ynzuses/research-skill
 
 | Group | Use it for | Skills | Current release |
 | --- | --- | ---: | --- |
-| [Research](https://github.com/Ynzuses/research-skills-suite) | Literature evidence, scientific writing, reproducible computation, independent review and research coordination | 5 | [v1.1.0](https://github.com/Ynzuses/research-skills-suite/releases/tag/v1.1.0) |
-| [Genomics](https://github.com/Ynzuses/genomics-skills-suite) | Genomics study design and genotype-imputation benchmarking | 2 | [v1.0.0](https://github.com/Ynzuses/genomics-skills-suite/releases/tag/v1.0.0) |
-| [Workspace and Git](https://github.com/Ynzuses/workspace-skills-suite) | Project memory, authority, handoffs and consent-based Git closeout | 2 | [v1.1.0](https://github.com/Ynzuses/workspace-skills-suite/releases/tag/v1.1.0) |
-| [Documents and Office](https://github.com/Ynzuses/office-authoring-suite) | Word, PowerPoint, Excel and preservation-sensitive document delivery | 4 | [v1.0.0](https://github.com/Ynzuses/office-authoring-suite/releases/tag/v1.0.0) |
-| [Voice-preserving writing](https://github.com/Ynzuses/voice-preserving-writing) | Drafting, revision and translation grounded in the writer's own material | 1 | [v1.0.0](https://github.com/Ynzuses/voice-preserving-writing/releases/tag/v1.0.0) |
-| [Resumes and CVs](https://github.com/Ynzuses/targeted-resume) | Evidence-based company applications and academic CVs | 1 | [v1.0.0](https://github.com/Ynzuses/targeted-resume/releases/tag/v1.0.0) |
+| [Research](https://github.com/Ynzuses/research-skills-suite) | Literature evidence, scientific writing, reproducible computation, independent review and research coordination | 5 | [v1.2.0](https://github.com/Ynzuses/research-skills-suite/releases/tag/v1.2.0) |
+| [Genomics](https://github.com/Ynzuses/genomics-skills-suite) | Genomics study design and genotype-imputation benchmarking | 2 | [v1.0.2](https://github.com/Ynzuses/genomics-skills-suite/releases/tag/v1.0.2) |
+| [Workspace and Git](https://github.com/Ynzuses/workspace-skills-suite) | Project memory, authority, handoffs and consent-based Git closeout | 2 | [v1.1.1](https://github.com/Ynzuses/workspace-skills-suite/releases/tag/v1.1.1) |
+| [Documents and Office](https://github.com/Ynzuses/office-authoring-suite) | Word, PowerPoint, Excel and preservation-sensitive document delivery | 4 | [v1.0.2](https://github.com/Ynzuses/office-authoring-suite/releases/tag/v1.0.2) |
+| [Voice-preserving writing](https://github.com/Ynzuses/voice-preserving-writing) | Drafting, revision and translation grounded in the writer's own material, and a final cleanup of AI-associated phrasing | 2 | [v1.1.0](https://github.com/Ynzuses/voice-preserving-writing/releases/tag/v1.1.0) |
+| [Resumes and CVs](https://github.com/Ynzuses/targeted-resume) | Evidence-based company applications and academic CVs | 1 | [v1.0.2](https://github.com/Ynzuses/targeted-resume/releases/tag/v1.0.2) |
 
 Choose groups by task. This repository installs the five Research members below; the table is navigation across the family, not a combined installation. See [MIGRATION.md](MIGRATION.md) for every former v0.6.0 member's current home, pinned installation links and the additional groups. The legacy tag and downloadable source remain available for reproducibility.
 
@@ -25,7 +25,7 @@ Choose groups by task. This repository installs the five Research members below;
 
 | Skill | Purpose |
 | --- | --- |
-| [evidence-traceable-literature-review](evidence-traceable-literature-review/SKILL.md) | Reproducible search and screening, primary-source verification, contrary evidence and claim-level citation closure. |
+| [evidence-traceable-literature-review](evidence-traceable-literature-review/SKILL.md) | Reproducible search and screening, primary-source verification, contrary evidence, claim-level citation closure and a registry check that every reference exists. |
 | [scientific-writing-and-revision](scientific-writing-and-revision/SKILL.md) | Scientific reasoning, evidence-calibrated claims, feedback adjudication and consistency across long and short forms. |
 | [reproducible-computational-research](reproducible-computational-research/SKILL.md) | Local/HPC provenance, environments, checkpoints, reruns and explicit missing, failed and verified-zero states. |
 | [research-review-panel](research-review-panel/SKILL.md) | Challenge a manuscript, review, analysis plan, method decision, scientific code or figure with independent, differing reviewers, then settle each finding against the evidence rather than by vote. New in 1.1.0. |
@@ -36,8 +36,8 @@ Choose groups by task. This repository installs the five Research members below;
 Run this from the project where you want to use the group:
 
 ```sh
-npx skills@1.7.4 add https://github.com/Ynzuses/research-skills-suite/tree/v1.1.0 --skill "*" --agent codex
-npx skills@1.7.4 add https://github.com/Ynzuses/research-skills-suite/tree/v1.1.0 --skill "*" --agent claude-code
+npx skills@1.7.4 add https://github.com/Ynzuses/research-skills-suite/tree/v1.2.0 --skill "*" --agent codex
+npx skills@1.7.4 add https://github.com/Ynzuses/research-skills-suite/tree/v1.2.0 --skill "*" --agent claude-code
 ```
 
 Each line selects every member for one agent (Codex or Claude Code) and defaults to the current project. Add `--list` to inspect available members or `--global` for user-wide installation. Use `--skill <skill-name>` to select one member, or choose another supported target such as `--agent claude-code`. Keep the first installation interactive so you can review its destination. Use `--copy` if symbolic links are unavailable.
@@ -56,9 +56,11 @@ These are requests to an agent. Codex supports explicit `$skill-name` invocation
 
 ## Requirements and scope
 
-Bundled validators use Python 3.10+ and the standard library. Live search, full-text access, statistical computation, HPC scheduling, and document rendering require separately available tools. Loading these workflows does not require installing another group.
+Bundled validators use Python 3.10+ and the standard library. The reference check (`check_citations.py`) is the only bundled tool that contacts a network service: when run, it sends a DOI, or a title with its year, to Crossref and optionally OpenAlex, and nothing for entries marked private. Live search, full-text access, statistical computation, HPC scheduling, and document rendering require separately available tools. Loading these workflows does not require installing another group.
 
 Contract checks do not establish scientific validity, evidence strength, or successful reproduction. Verify each research result against its actual inputs and final artifacts.
+
+Whichever members you use, consider also installing `manage-workspace-memory` from the [Workspace and Git group](https://github.com/Ynzuses/workspace-skills-suite). It keeps project state across sessions and has the agent open each final report with what is still open, such as missing files, skipped checks and decisions you need to make. It is optional; this group's Skills work without it. To get the same reporting in every task, see [the reporting rule in INSTALL.md](INSTALL.md#optional-a-reporting-rule-for-every-task).
 
 ## Versions, support, and license
 

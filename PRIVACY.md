@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-10-21
+Last updated: 2026-12-13
 
 ## Scope
 
@@ -8,7 +8,9 @@ This policy covers Research Skills Suite as distributed from its official reposi
 
 ## Data Handling
 
-The suite itself does not intentionally transmit prompts, files, research data, credentials, or validation results to the maintainer. Its bundled Python tools operate on paths selected by the user or host agent and do not contain network clients. They are designed to validate or transform local project artifacts within the permissions granted by the host environment.
+The suite itself does not intentionally transmit prompts, files, research data, credentials, or validation results to the maintainer. Its bundled Python tools operate on paths selected by the user or host agent and validate or transform local project artifacts within the permissions granted by the host environment.
+
+One bundled tool contacts network services. When the user or agent runs `evidence-traceable-literature-review/scripts/check_citations.py`, it sends each reference's DOI, or its title with the year as a filter, to the Crossref REST API and, if selected, to the OpenAlex API. It sends no authors, journals, notes, abstracts or full text; those details are compared on the local machine. It adds a contact address only when one is supplied with `--mailto`. Neither service requires an account or payment for this use. Entries marked private and BibTeX `@unpublished` entries are skipped and never sent. `--dry-run` lists the exact requests without sending them, and `--request-log` records every request made. Crossref and OpenAlex process those requests under their own terms.
 
 The agent host (for example Codex or Claude Code), an installed connector, an external search or database tool, a cloud storage service, a model from another provider used as an independent reviewer, or another capability composed with these Skills may process data under its own privacy terms. `research-review-panel` applies the workspace's privacy rule before any part of an artifact is sent to an external reviewer and records what was sent and to which service. Research Skills Suite does not control those services. Users should review the active tool set, permissions, and project rules before providing sensitive, confidential, unpublished, personal, or regulated material.
 

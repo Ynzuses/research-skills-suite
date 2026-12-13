@@ -86,3 +86,14 @@ The following public sources informed design choices and were checked on 2026-11
 Two public Skills were compared through their public listings on 2026-11-10; only abstract patterns were considered, neither is a dependency, and neither stated a license on the pages reviewed. `agent-review-panel` (wan-huiyan) uses an independent pass, bounded debate rounds, an alert when position changes lack new evidence, and counts agreement resting on one source as one observation; it requires one model for every reviewer and targets code and plans, whereas this Skill puts model diversity first and targets research artifacts. `academic-paper-reviewer` (Imbad0202) uses reviewer roles with a fixed opposing seat and typed evidence anchors, for manuscripts only.
 
 No evaluation of this Skill's effect on review quality has been run. The cited studies concern question answering and coding benchmarks, not research review; they motivate the rules and do not validate them here.
+
+## Reference check sources
+
+`check_citations.py` and the stage-delegation guidance were added in 1.2.0. They generalize a maintainer practice of checking a bibliography against registries before it circulates, and of giving bounded, checkable work to cheaper models. No project text, reference list or result is included.
+
+The tool uses public registry interfaces, checked on 2026-12-13:
+
+- Crossref REST API documentation (<https://www.crossref.org/documentation/retrieve-metadata/rest-api/>): the `works/{doi}` lookup, bibliographic queries, date filters, `relation` fields that link a preprint to its published version, and the optional `mailto` parameter for the polite pool. The tool adds a contact address only when the user supplies one.
+- OpenAlex API documentation (<https://docs.openalex.org/>): DOI lookup, title search and publication-year filters, used as an optional second registry.
+
+The status names, the similarity thresholds and the rule that an entry not found is reported as "not found in" the registries queried, never as fabricated, are original to this suite. A blind comparison with 1.1.0 on synthetic and public-record cases is summarized in [VALIDATION.md](VALIDATION.md).

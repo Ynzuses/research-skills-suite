@@ -1,4 +1,4 @@
-# Verification scope for 1.1.0
+# Verification scope for 1.2.0
 
 The grouping preparation checks exact membership and unique ownership, stable metadata, official Skill frontmatter, UI invocation fields, Python syntax, local Markdown links, selected private-path/credential patterns and retained licenses. Maintainer checks bind each independently copied candidate, its SHA256SUMS and ZIP member bytes to the reviewed source inventory. Historical candidate files remain unchanged; derived selection indexes can point to the new candidate.
 
@@ -14,7 +14,7 @@ The following pre-stable record, where present, describes its own dated artifact
 
 ## Current source regression result
 
-The 1.1.0 source runs 74 synthetic regression tests: 71 passed, 3 environment-dependent skips, no failures, with the validator, exporter and release-check runner expecting five members. Official Skill quick validation passes for all five members. Candidate copies are independently checked and exercised before release preparation is closed; these counts do not represent independent model behavior.
+The 1.2.0 source runs 90 synthetic regression tests: 87 passed, 3 environment-dependent skips, no failures, with the validator, exporter and release-check runner expecting five members. Sixteen of them test the reference check against a simulated registry and make no network requests. Official Skill quick validation passes for all five members. Candidate copies are independently checked and exercised before release preparation is closed; these counts do not represent independent model behavior.
 
 ## Navigation patch
 
@@ -23,3 +23,26 @@ Version 1.0.1 changes documentation, distribution metadata and fixed installatio
 ## Independence additions
 
 Version 1.1.0 adds the `research-review-panel` member and changes instructions, references, release documentation and version metadata of `evidence-traceable-literature-review`. The other earlier members' runtime scripts, templates and the review-bundle schema are byte-identical to v1.0.1. The suite validator, exporter and release-check runner now declare five members, with six new golden prompts covering every activation class of the new member; the source and an independent candidate copy were re-run with the regression suite and official Skill validation. The new member passed structural and frontmatter checks only: no evaluation has measured whether a panel improves review quality, and its design sources (listed in PROVENANCE.md) concern question-answering and coding benchmarks rather than research review. The independent screening and verification passes are methods for the agent to follow; no test here measures their effect on recall, citation accuracy or agreement between reviewers, and none is claimed. Whether a second reviewer is independent in practice depends on the models and tools the receiving host provides.
+
+## Reference check and stage guidance
+
+Version 1.2.0 adds `check_citations.py`, a Skill step that runs it, stage-delegation guidance with a `stage-usage.tsv` template, and an optional route from `scientific-writing-and-revision` to `prose-humanizer`. The bundle validator and its schema contract are unchanged; the schema reference gains a section on optional records kept outside the validator. The other three members change only their version.
+
+The script was tested offline against a simulated registry and run against the live Crossref API on the synthetic cases below, where each planted error received the expected status.
+
+Before release, the 1.2.0 literature-review member was compared with the 1.1.0 member in a blind evaluation with one host and one model. There were six cases:
+
+- three reference lists with planted errors: a numbered list with DOIs, a list without DOIs, and a BibTeX file that includes an unpublished entry marked private;
+- one reference check with no network allowed;
+- two requests for an execution plan for a larger review.
+
+Two reference lists and one plan request were used during development; the other three cases were held out. Each case ran once per version in a fresh subagent. Separate graders saw only anonymized outputs and scored them against an answer key and criteria fixed before the runs.
+
+- Neither version reported a correct reference as wrong, called an entry it could not find nonexistent or fabricated, offered a correction that disagreed with Crossref, or sent the private entry to any service.
+- Both versions found all 10 planted problems, 7 in development cases and 3 in the held-out case.
+- Both 1.2.0 plans met all six fixed requirements: lower-tier execution, judgment kept with the session model, independent passes, per-stage token records, a deterministic existence check, and queries limited to bibliographic fields. Both 1.1.0 plans met four; they lacked the existence check and the field limit.
+- On the three reference lists, 1.2.0 runs used on average 14% fewer tokens than 1.1.0 runs (about 89,000 against 104,000 per run).
+
+These are single runs of small synthetic cases built by the maintainer, on one host and one model. They do not establish behavior on other hosts, models, disciplines or languages. In one case, 1.1.0 found that a fabricated entry's volume and article number belonged to unrelated papers, and 1.2.0 did not report this.
+
+The comparison of first author, journal, volume and pages was added after this evaluation, in answer to a gap it found. It was checked with offline tests and one live Crossref run on the same three reference lists. Every correct entry agreed on all four details, and the planted author error was reported. The behavioral comparison above was not repeated. Registries miss books, theses, reports, some regional journals and very recent items, so "not found" does not show that a work does not exist.
