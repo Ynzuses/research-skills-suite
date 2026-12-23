@@ -1,34 +1,35 @@
-# v1.2.0 — Research Skills Suite
+# v1.2.1 — Research Skills Suite
 
-This minor release adds a reference existence check to the literature-review member, plus guidance for assigning review stages to cheaper models and recording what each stage costs. The review-bundle schema, the validator and every existing CLI are unchanged.
+This patch revises how `scientific-writing-and-revision` drafts and checks research explanations, especially literature shares and explainers for new group members. It changes instructions and references only. Every script, template, schema and CLI is unchanged.
 
 ## What changed
 
-- **Reference existence check.** `evidence-traceable-literature-review` ships `scripts/check_citations.py`, which uses only the Python standard library. It checks each entry of a reference table or BibTeX file against Crossref, and optionally OpenAlex: by DOI when there is one, otherwise by title with a year filter. It reports whether the DOI resolves to a record whose title and year agree. It also finds the record by title when the DOI is wrong or missing, and flags a DOI that belongs to a different work, a year that disagrees, or a cited preprint that has a published version. A new Skill step runs the check before a bibliography circulates. An entry that is not found is reported as "not found in" the registries queried, never as nonexistent or fabricated. Without a network, every entry is reported as unverified rather than judged from memory.
-- **What the check sends.** Only a DOI, or a title with its year, leaves the machine. Entries marked private and BibTeX `@unpublished` entries are skipped. A contact address is added only when you supply one with `--mailto`. `--dry-run` lists the exact requests first, and `--request-log` keeps a record of every request.
-- **Details compared locally.** When a reference gives its first author, journal, volume or pages, the script compares them on your machine with the record that came back, so they are never sent. It accepts abbreviated journal names and either name order. Any disagreement is listed with both values, and a record that otherwise matches is reported as `metadata_mismatch`.
-- **What the check does not cover.** A `verified` status means the record exists and the compared details agree. It does not mean the source supports the sentence that cites it.
-- **No account or payment.** Crossref needs no sign-up or key. OpenAlex is optional and is used without a key, within its free daily allowance for keyless use.
-- **Stage delegation and cost records.** Execution work such as screening and extraction can go to a lower model tier after a small calibration sample is checked against the session model. Judgment, adjudication and final wording stay with the session model, and deterministic steps use scripts. A new `stage-usage.tsv` template records each stage's executor, model, item count, tokens and time.
-- **Final prose cleanup.** `scientific-writing-and-revision` can hand finished prose to `prose-humanizer`, a member of [Voice-Preserving Writing v1.1.0](https://github.com/Ynzuses/voice-preserving-writing/releases/tag/v1.1.0), for a last pass on AI-associated phrasing. That route is optional and needs that group installed.
-- **Navigation.** The family tables in README.md and MIGRATION.md now link each group's current release.
-- **Reports that open with gaps.** The README recommends also installing `manage-workspace-memory` from the [Workspace and Git group](https://github.com/Ynzuses/workspace-skills-suite), whichever members you use; it has the agent open each final report with missing files, skipped checks and decisions you need to make. The [installation guide](INSTALL.md#optional-a-reporting-rule-for-every-task) shows how to add the same rule to your agent's user-level instructions.
+- **A second reading while drafting.** For a key count, selection, decision or causal step, the writer tries one plausible second reading, using only what the reader has seen so far. When that reading would count different cases or explain the outcome differently, the draft states the missing fact at first use: which list a count starts from, the unit, and the order of selecting and checking. A new table in the language reference lists the question to try for counts, selections, causes, comparisons and conclusions. It warns that familiar words such as "original" or "remaining" often hide the list being counted.
+- **Literature shares for a research group.** A new document type keeps the paper as the subject: its data and design, the results that matter with their conditions, the points the group can use directly, and a short part on further implications marked for later discussion. Changes to the group's own design belong in a separate discussion.
+- **How far a paper is from your study.** Before writing what a paper means for the reader's own study, the writer checks where the paper's mechanism occurs in that study's workflow, how many steps the writer must supply, and what would change. A result whose mechanism the study does not use becomes one sentence of side evidence.
+- **Explainers for a new reader.** A new section covers choosing what this round must explain, naming compared methods by what they observe rather than by color, and making every percentage recomputable from the text.
+- **Concessions in one sentence.** A concession and its rebuttal are written as one sentence, not stitched together across several with "however" and "that is."
+- **After compressing or deleting.** When prose becomes a table or short answer, the converted text must still answer the question the prose answered. After a paragraph is deleted, the writer checks enumerations, definitions and back-references. When the user reverts an edit, the same change is not proposed again.
+- **Triggering.** The member description now names literature shares and method explainers for a research group. Two golden prompts cover them.
+- **Navigation.** The family tables link [Voice-Preserving Writing v1.1.1](https://github.com/Ynzuses/voice-preserving-writing/releases/tag/v1.1.1).
+
+The other four members change only their version line.
 
 ## Install or update
 
 ```sh
-npx skills@1.7.4 add https://github.com/Ynzuses/research-skills-suite/tree/v1.2.0 --skill "*" --agent codex
-npx skills@1.7.4 add https://github.com/Ynzuses/research-skills-suite/tree/v1.2.0 --skill "*" --agent claude-code
+npx skills@1.7.4 add https://github.com/Ynzuses/research-skills-suite/tree/v1.2.1 --skill "*" --agent codex
+npx skills@1.7.4 add https://github.com/Ynzuses/research-skills-suite/tree/v1.2.1 --skill "*" --agent claude-code
 ```
 
-Project scope is the default. Choose a member with `--skill <name>`, add `--global` for user scope, or add `--copy` if links are unavailable. See [INSTALL.md](INSTALL.md) for prerequisites, destinations, dependencies, updates and removal. Replace complete member directories when updating; existing review bundles validate as before.
+Project scope is the default. Choose a member with `--skill <name>`, add `--global` for user scope, or add `--copy` if links are unavailable. See [INSTALL.md](INSTALL.md) for prerequisites, destinations, dependencies, updates and removal. Replace complete member directories when updating; existing review bundles and revision-state files validate as before.
 
 ## Compatibility and validation
 
-The change is a compatible addition. The regression suite now has 90 tests, 16 of them for the new script against a simulated registry. Before release, the new literature-review member was compared blind with v1.1.0 on six small synthetic cases. Neither version made a false accusation or leaked a private entry, and both found every planted error. The new plans met all six fixed requirements against four for v1.1.0. The new version used about 14% fewer tokens on the reference-checking cases. These were single runs on one host and one model; [VALIDATION.md](VALIDATION.md) gives the setup and its limits. See also [STABILITY.md](STABILITY.md), [PRIVACY.md](PRIVACY.md) and [CHANGELOG.md](CHANGELOG.md).
+This is a compatible patch. The regression suite and official Skill validation were re-run on the source and on an independent candidate copy. The revised member was tried once on each of two synthetic tasks, a literature share and a newcomer explainer, and scored against criteria written before the runs. It met 9 of 10 criteria. The miss, which concerned saying what a tested method had already seen, and one minor issue led to two added sentences, which were not re-run. There was no comparison with v1.2.0, so these runs do not show that the new version is better. [VALIDATION.md](VALIDATION.md) gives the details and limits. See also [STABILITY.md](STABILITY.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## Downloads and support
 
-Assets: `research-skills-suite-1.2.0.zip` and `research-skills-suite-1.2.0.zip.sha256`. Verify the ZIP's SHA-256 before extraction; it includes `SHA256SUMS` and `RELEASE_MANIFEST.json`. GitHub's automatic Source code archives have different packaging bytes.
+Assets: `research-skills-suite-1.2.1.zip` and `research-skills-suite-1.2.1.zip.sha256`. Verify the ZIP's SHA-256 before extraction; it includes `SHA256SUMS` and `RELEASE_MANIFEST.json`. GitHub's automatic Source code archives have different packaging bytes.
 
 Copyright 2026 Ynzuses. [Apache-2.0](LICENSE); retained terms in [NOTICE](NOTICE). See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) for reproducible feedback and private security reporting.

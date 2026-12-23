@@ -1,4 +1,15 @@
-# Verification scope for 1.2.0
+# Verification scope for 1.2.1
+
+## Writing patch 1.2.1
+
+Version 1.2.1 changes the instructions, references and description of `scientific-writing-and-revision`, adds two golden prompts, and updates release documentation and version metadata. Scripts, templates and schemas are byte-identical to 1.2.0, including `check_citations.py`, which still reports its own version as 1.2.0. The regression suite and official Skill validation for all five members were re-run on the source and on an independent candidate copy.
+
+The revised member was tried once on each of two synthetic tasks, in Chinese, in fresh subagents on one host and one model. The subagents saw only the task and the Skill files; the scoring criteria were written before the runs and were not shown to them.
+
+- A literature share for a research group about a paper with two test designs, one matching the group's planned simulation, plus one result whose mechanism the group's metric does not use. The draft kept the paper as its subject, presented the matching test as the direct comparison, reduced the unrelated result to side evidence, named the remaining statistic as a possible additional analysis, and invented no numbers. It missed one criterion. It described a test that removes each item only at test time without noting that the item had already been used when earlier records were built. A sentence about what a tested method had already seen was then added to the literature-share section.
+- A newcomer explainer with a small table for two percentages and a merge rule. The draft gave each percentage its starting list and unit, said which other division answers a different question, named the two methods by what they observe rather than by color, applied the merge order correctly, and stated that the merged accuracy cannot be derived. It met every criterion, but it printed the writer's own goal statement as its first line. The section now says that this statement is for the writer only.
+
+In total, 9 of 10 criteria were met. The two added sentences were not re-run. The runs were not compared with 1.2.0, so they do not show that the revision improves on it. They show only that the revised instructions led to drafts without empty significance claims, invented numbers or a confused denominator on these two tasks.
 
 The grouping preparation checks exact membership and unique ownership, stable metadata, official Skill frontmatter, UI invocation fields, Python syntax, local Markdown links, selected private-path/credential patterns and retained licenses. Maintainer checks bind each independently copied candidate, its SHA256SUMS and ZIP member bytes to the reviewed source inventory. Historical candidate files remain unchanged; derived selection indexes can point to the new candidate.
 

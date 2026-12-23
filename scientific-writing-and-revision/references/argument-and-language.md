@@ -9,6 +9,7 @@
 - [Mechanism-First Technical Explanation](#mechanism-first-technical-explanation)
 - [Classification Discipline](#classification-discipline)
 - [Terminology and Reference](#terminology-and-reference)
+- [Plausible Second Readings](#plausible-second-readings)
 - [Evidence-Calibrated Language](#evidence-calibrated-language)
 - [Epistemic Status and Summary Parity](#epistemic-status-and-summary-parity)
 - [Concrete Change Statements](#concrete-change-statements)
@@ -35,6 +36,8 @@ One paragraph should make one central scientific judgment. A useful internal seq
 Split a paragraph when it changes scientific role, evidence base, or classification dimension. Merge fragments that do not carry a complete judgment on their own.
 
 Connections such as “therefore,” “however,” “in this context,” and “by contrast” are useful only when they expose a real causal, contrastive, sequential, or scope relation. Do not add them by quota, but do not delete necessary logic during compression.
+
+A concession followed by its rebuttal is one judgment. Write it as one sentence, concession first and the prevailing point second (“although the survey was anonymous, many respondents named their employer in the free-text field, so responses can still be linked to firms”), rather than as several sentences stitched together with “however” and “that is.” Put the operational definition in parentheses at the first place the reader needs it. When two sentences contrast an earlier practice with the real setting, mark the contrast explicitly instead of leaving the reader to infer it.
 
 ## Heading Architecture
 
@@ -88,6 +91,24 @@ Differences in algorithms, evidence, or information sources justify testing whet
 Define high-frequency technical terms at first use with an operational boundary. A glossary supports later checking but cannot repair an undefined term in the opening argument.
 
 Use one preferred term per concept. If two terms are not synonyms, state the distinction. A pronoun or backward reference must have exactly one plausible antecedent at the same logical level; otherwise repeat the technical noun.
+
+## Plausible Second Readings
+
+A sentence that reads smoothly to someone who knows the material can still let a new reader count or reason differently. While drafting a key sentence, set the source, figures, and working notes aside and answer only from what the reader has seen so far. Pick the one misreading most likely for that sentence:
+
+| Writing about | Question to try | When two readings give different answers |
+| --- | --- | --- |
+| a count, proportion, or retention rate | Does a disputed record count? Does an object that appears twice count once or twice? | State the starting list, unit, inclusion rule, and step. Keep each percentage next to its denominator. |
+| a selection, judgment, or merge | What was known when this step ran? Could it run before the correct answer was seen? | Give the basis and the order. Explain conflicts, missing values, and what happens to excluded items only where they change the result. |
+| a cause or mechanism | If only the named factor changed, could the reader say which step would differ? | Name what changes first, then connect it to the outcome. Keep “may” or “if” where the evidence needs it. |
+| a classification, contrast, or cross-figure comparison | Without colors and “the two,” can the reader name each side? Did the set of objects change? | Say what each side shares and adds, then compare on one dimension. State a change of scope where it happens. |
+| a recommendation or conclusion | Did the authors find this, does the current project plan it, or is it an assumption for the explanation? | Separate them with the subject and tense. Narrow the claim or state the unknown where the material is silent. |
+
+Familiar words are where this most often fails, because they look clear: “original,” “remaining,” “has,” “after filtering,” “covered.” Replacing one with a synonym such as “initial” or “input” leaves the question open. Name the object instead. No list of banned words replaces this check.
+
+A denominator example. A survey team lists 200 households, reaches 160, and 120 of those answer the income question. “Of the original households, 60% answered” and “75% answered” are both arithmetic on the same data, over different lists. Write “of the 200 households on the sampling list” or “of the 160 households reached,” whichever the claim needs.
+
+A causal example. “Sample B was harder to assign because coverage was lower” invites the reader to think of fewer reads. If both samples were read to the same depth and length, and in sample B the two candidate sources share the same sequence over the whole read, the specific cause is that no read contains a difference pointing to one source. Say that, and state separately whether any downstream error rate was measured.
 
 ## Evidence-Calibrated Language
 

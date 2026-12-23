@@ -1,8 +1,8 @@
 ---
 name: scientific-writing-and-revision
-description: "Draft or revise evidence-calibrated scientific arguments. Use for manuscripts, reviews, abstracts, reports, scientific translation, or feedback rounds when purpose, reader order, evidence strength, epistemic status, feedback generalization, or consistency across prose, tables, conclusions, and summaries matters. Compose with evidence and delivery skills as needed. Do not use for routine spelling, general translation, formatting-only work, or citation lookup."
+description: "Draft or revise evidence-calibrated scientific arguments. Use for manuscripts, reviews, abstracts, reports, literature shares and method explainers for a research group, scientific translation, or feedback rounds when purpose, reader order, evidence strength, epistemic status, feedback generalization, or consistency across prose, tables, conclusions, and summaries matters. Compose with evidence and delivery skills as needed. Do not use for routine spelling, general translation, formatting-only work, or citation lookup."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Scientific Writing and Revision
@@ -86,7 +86,9 @@ Before listing technical modules, establish the smallest computation chain the r
 
 Apply a term-necessity gate before the first-use explanation. Introduce a specialist label only when the current claim, comparison, or later repeated reasoning needs it. If plain language already carries the argument or the label appears only once, omit it. If a reviewer asks what an isolated term means, decide whether to omit, relocate, or define it; do not insert a definition at the comment anchor by default. “First use” means the first functional use in the argument, not the earliest place a definition can be added.
 
-Read [document-types.md](references/document-types.md) for document-specific structures.
+Draft from the reader's position, using only what the intended reader has seen so far. A writer who knows the material, or a reviewer who has just read the source, supplies missing steps without noticing. For a consequential count, selection, decision, or causal step, try one plausible second reading. If it would change which cases count, what was known when a step ran, or why an outcome differs, state the missing fact at first use: which list a count starts from and who made it, the unit counted, and the order of selecting and checking. Familiar words such as “original,” “remaining,” or “after filtering” often hide that fact, and a synonym leaves it hidden. Keep only the details the reader needs for this task; when a number or mechanism stays, keep the premise needed to read it. If the source leaves the answer open, preserve that uncertainty. See the second-reading table in [argument-and-language.md](references/argument-and-language.md#plausible-second-readings).
+
+Read [document-types.md](references/document-types.md) for document-specific structures, including literature shares and explainers for a new reader.
 
 ### 4. Keep Taxonomies and Referents Coherent
 
@@ -101,6 +103,8 @@ Use causal language only when the design supports causation. Treat proxies as op
 Attribute synthesized judgments to their actual source. Use formulations such as “existing literature reports/indicates/suggests” when the evidence comes from published studies, especially in a conclusion that could otherwise sound like a result of the current project. Express proposed diagnostics as conditions—“if the baseline shows...” or “when the following pattern is observed”—rather than as findings already obtained.
 
 For a review that is intended to support discussion rather than settle implementation, keep literature facts, synthesis, conditional hypotheses, approved project decisions, and open method options visibly distinct. Do not let a confident planning tone turn a candidate hierarchy, possible training component, or later comparison into an established route. Audit the conclusion and every short summary for the same evidence strength as the body.
+
+When a cited paper is used to inform the reader's own study, check its distance from that study first. Where in the study's workflow does the operation or mechanism that produced the paper's result occur? How many steps must the writer supply to connect the result to the study's question? Which arrangement, analysis, or judgment would change after reading it? A result whose mechanism is absent from the workflow, or that changes nothing, is side evidence: give it one sentence at most, not a heading. A result that needs many supplied steps is the writer's inference; write it as such, not as what the paper shows.
 
 ### 6. Revise in the Right Order
 
@@ -122,6 +126,8 @@ For every comment, decide whether the diagnosis is correct, partly correct, pref
 Treat reviewer-supplied rewrites and direct tracked edits as proposed evidence of intent unless the user explicitly designates the wording as final. Preserve the intended correction, but independently choose the clearest scientifically defensible wording.
 
 When a comment reveals a pattern, search the whole document for analogous defects and repair every justified occurrence. Read [revision-and-audit.md](references/revision-and-audit.md) for comment adjudication, compression, and whole-document checks.
+
+When the user deletes a whole paragraph, accept the cut, then repair what the paragraph carried: an enumeration that no longer matches, a term it defined that later text still uses, and later sentences that refer back to it. When the user reverts one of your edits, treat the reverted wording as their choice for this document and do not propose the same change again. If you think the reverted wording misstates something, say so once and offer both versions.
 
 Treat comments as diagnoses, not dialogue to paste into the manuscript. Use the detailed adjudication, term-placement, whole-document pattern, purpose-drift, meta-discourse, and conflicting-scope procedures in [revision-and-audit.md](references/revision-and-audit.md) when feedback affects more than a local sentence.
 
@@ -150,8 +156,10 @@ Confirm that:
 - proposed diagnostic patterns, table rows, and decision routes remain conditional until the current project has actually observed them;
 - literature-derived conclusions are attributed to the reviewed evidence, while project decisions and open options are labeled separately;
 - conclusions, abstracts, tables, and short summaries preserve the body text's certainty, conditions, and unresolved choices;
+- each consequential count, selection, or causal step gives the same answer under a plausible second reading, and each percentage sits next to its denominator and the list it counts;
+- a literature share keeps the paper as its subject, and each stated implication names the step of the reader's study it maps onto;
 - numbers, units, citations, tables, figures, and translations agree;
-- compression did not remove qualifiers, causal links, or transitions.
+- compression, conversion to a table or short answer, and paragraph deletion did not remove qualifiers, causal links, transitions, definitions, or the source of a count.
 
 ## Non-Negotiable Rules
 

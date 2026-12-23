@@ -97,3 +97,7 @@ The tool uses public registry interfaces, checked on 2026-12-13:
 - OpenAlex API documentation (<https://docs.openalex.org/>): DOI lookup, title search and publication-year filters, used as an optional second registry.
 
 The status names, the similarity thresholds and the rule that an entry not found is reported as "not found in" the registries queried, never as fabricated, are original to this suite. A blind comparison with 1.1.0 on synthetic and public-record cases is summarized in [VALIDATION.md](VALIDATION.md).
+
+## Writing guidance in 1.2.1
+
+The 1.2.1 changes to `scientific-writing-and-revision` generalize a maintainer's feedback on research explanations for new group members and on a single-paper literature share, including the maintainer's own rewrites of agent drafts. Only the failure patterns and repair rules are kept: an ordinary word hiding which list a count starts from, a table that kept the arithmetic but lost the denominator's source, an implication of a paper whose mechanism the reader's study does not use, a concession split across several sentences, and the breaks a deleted paragraph leaves. The examples in the references are synthetic. No document text, paper, number or reviewer wording from the original work is included, and no external source was used.

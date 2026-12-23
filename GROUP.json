@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "id": "research-skills-suite",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "skills": [
     "evidence-traceable-literature-review",
     "scientific-writing-and-revision",
